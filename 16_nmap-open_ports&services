@@ -1,0 +1,34 @@
+pass-1: 
+
+ssh -l bandit16 bandit.labs.overthewire.org -p 2220 'pport=$(nmap -sV -T5 --min-rate 10000 --max-retries 0 -n -p31000-32000 localhost | awk "/open/ {print \$1, \$NF}" | grep -v echo | grep ssl | awk -F "/" "{print \$1}"); echo "<pass-1>" | openssl s_client -connect localhost:$pport -quiet 2>/dev/null | tail -n +2 | head -n -1' > sshkey.private
+
+pass: 
+(from cat /etc/bandit_pass/bandit17 after logging in with sshkey)
+
+list just open ports:
+nmap -p31000-32000 localhost | grep open | awk -F '/' '{print $1}'
+
+scan for open ports in range then scan each port for services:
+ports=$(nmap -p31000-32000 localhost | grep open | awk -F '/' '{print $1}'); echo "$ports" | tr ' ' ',' | xargs -I {} nmap -sV -p {} localhost | grep open | sed 's|/tcp||' | awk '{print $1, $NF}
+
+much cleaner scan, Perplexity claims it is optimized for sped:
+nmap -sV -T5 --min-rate 10000 --max-retries 0 -n -p31000-32000 localhost | awk '/open/ {print $1, $NF}'
+
+Print ssh key:
+echo "<pass-1>" | openssl s_client -connect localhost:31790 -quiet 2>/dev/null | tail -n +2 | head -n -1
+
+scan services of open ports in range, then send password to the port which takes ssl and is not echo:
+pport=$(nmap -sV -T5 --min-rate 10000 --max-retries 0 -n -p31000-32000 localhost | awk '/open/ {print $1, $NF}' | grep -v echo | grep ssl | awk -F '/' '{print $1}'); echo "<pass-1>" | openssl s_client -connect localhost:$pport -quiet 2>/dev/null | tail -n +2 | head -n -1
+
+test cat RHOST > file on LHOST:
+ssh -l bandit16 bandit.labs.overthewire.org -p 2220 'cat /home/bandit16/.bandit15.password' > localfile.txt
+
+Bring it all together: ("" instead of '' and escaped literals)
+ssh -l bandit16 bandit.labs.overthewire.org -p 2220 'pport=$(nmap -sV -T5 --min-rate 10000 --max-retries 0 -n -p31000-32000 localhost | awk "/open/ {print \$1, \$NF}" | grep -v echo | grep ssl | awk -F "/" "{print \$1}"); echo "kSkvUpMQ7lBYyCM4GBPvCvT1BfWRy0Dx" | openssl s_client -connect localhost:$pport -quiet 2>/dev/null | tail -n +2 | head -n -1' > sshkey.private
+
+/wo Perplexity changes:
+ssh -l bandit16 bandit.labs.overthewire.org -p 2220 'pport=$(nmap -sV -T5 --min-rate 10000 --max-retries 0 -n -p31000-32000 localhost | awk '/open/ {print $1, $NF}' | grep -v echo | grep ssl | awk -F '/' '{print $1}'); echo 'kSkvUpMQ7lBYyCM4GBPvCvT1BfWRy0Dx' | openssl s_client -connect localhost:$pport -quiet 2>/dev/null | tail -n +2 | head -n -1' > sshkey.private
+
+with changes:
+ssh -l bandit16 bandit.labs.overthewire.org -p 2220 'pport=$(nmap -sV -T5 --min-rate 10000 --max-retries 0 -n -p31000-32000 localhost | awk "/open/ {print \$1, \$NF}" | grep -v echo | grep ssl | awk -F "/" "{print \$1}"); echo "kSkvUpMQ7lBYyCM4GBPvCvT1BfWRy0Dx" | openssl s_client -connect localhost:$pport -quiet 2>/dev/null | tail -n +2 | head -n -1' > sshkey.private
+

@@ -1,0 +1,5 @@
+pass-1: 
+
+sort data.txt | uniq -u
+
+pass: 

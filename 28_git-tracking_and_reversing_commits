@@ -1,0 +1,13 @@
+pass-1: 
+
+git clone ssh://bandit28-git@bandit.labs.overthewire.org:2220/home/bandit28-git/repo
+git reset --hard HEAD~1
+cat README.md
+
+pass: 
+
+Again we have a git repo. The README.md includes a password that has been replaced with 'xxxxxxxxxx'. As this is a git repo, we can presumably undo the censoring of the password.
+running git log shows us that a commit was added to 'fix info leak'. we can roll it back with:
+git reset --hard HEAD~1
+
+README.md now shows the password. 

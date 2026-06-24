@@ -1,0 +1,2 @@
+rm data.txt
+cp .data.txt data.txt

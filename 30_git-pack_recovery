@@ -1,0 +1,12 @@
+pass-1: 
+
+git cat-file -p 84368f3a7ee06ac993ed579e34b8bd144afad351
+
+pass: 
+
+cat logs/HEAD: d604df2303c973b8e0565c60e4c29d3801445299
+this should be main branch's branch id, anything else is a potential target for git checkout <branchid>
+tree ./ from ./repo reveals pack-<id>.idx, .pack, and .rev. Maybe this is ino that can be extracted?
+Perplexity tells me to run git verify-pack -v .git/objects/pack/pack-6ceb4b22f216a1a532b839f4616c98ad7c868984.idx to verify integrity, which unsurprisingly passes, showing 1 commit, 2 blobs, and 1 tree. I have no clue what these are.
+git cat-file -p <id> from the above command to read them, so lets go ahead:
+git cat-file -p 84368f3a7ee06ac993ed579e34b8bd144afad351 gives the password, nice

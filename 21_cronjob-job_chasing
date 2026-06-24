@@ -1,0 +1,24 @@
+pass-1: 
+
+cat $(cat $(cat /etc/cron.d/$(ll /etc/cron.d | grep bandit22 | awk '{print $NF}') | awk '{print $7}') | tail -n 1 | awk '{print $NF}')
+
+pass: 
+
+Development process:
+1) we know a cronjob is running,
+ll /etc/cron.d to see if anything looks related to the current issue
+
+2) we see cronjob_bandit22
+cat /etc/cron.d/cronjob_bandit22
+
+3) we see the cronjob runs a script locatd at /usr/bin/cronjob_bandit22.sh
+cat /usr/bin/cronjob_bandit22.sh
+
+4) we see the script runs 'cat /etc/bandit_pass/bandit22 > /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv'
+cat /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
+
+5) we see the password is <pass>
+
+compact 1-liner:
+cat $(cat $(cat /etc/cron.d/$(ll /etc/cron.d | grep bandit22 | awk '{print $NF}') | awk '{print $7}') | tail -n 1 | awk '{print $NF}')
+

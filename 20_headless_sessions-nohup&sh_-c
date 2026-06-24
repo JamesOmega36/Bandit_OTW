@@ -1,0 +1,5 @@
+pass-1: 
+
+nohup sh -c "echo '<pass-1>' | nc -lvp 30999" > /tmp/myoutput 2>&1 & disown; sleep 1 && ./suconnect 30999 && cat /tmp/myoutput
+
+pass: 

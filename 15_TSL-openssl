@@ -1,0 +1,8 @@
+pass-1: 
+
+echo "<pass-1>" | openssl s_client -connect localhost:30001 -quiet
+
+pass: 
+
+TSL requires further study, TSL <1.2 is breakable? Need to learn how.
+

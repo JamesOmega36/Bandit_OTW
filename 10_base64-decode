@@ -1,0 +1,5 @@
+pass-1: 
+
+base64 -d data.txt | awk '{print $NF}'
+
+pass: 

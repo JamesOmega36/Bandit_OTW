@@ -1,0 +1,8 @@
+pass-1: 
+
+cat $(find / -user bandit7 -group bandit6 -size 33c 2>/dev/null)
+
+pass: 
+note: as group 'Other' I do not have read permission for a ton of files, so add 2>/dev/null to forward all the 'permission denied' errors to /dev/null
+
+This makes me realize that my solution to the previous level was aweful. Ima go fix that

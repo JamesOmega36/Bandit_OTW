@@ -1,0 +1,5 @@
+pass-1: 
+
+./bandit20-do cat /etc/bandit_pass/bandit20
+
+pass: 

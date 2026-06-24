@@ -1,0 +1,5 @@
+pass-1: 
+
+diff passwords.old passwords.new | tail -n +4 | awk '{print $2}'
+
+pass: 

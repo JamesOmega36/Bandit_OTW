@@ -1,0 +1,6 @@
+pass-1: 
+
+after jailbreaking bandit26 /bin/showtext, :
+	./bandit27-do cat /etc/bandit_pass/bandit27
+
+pass: 

@@ -1,0 +1,5 @@
+pass-1: 
+
+ssh -l bandit18 bandit.labs.overthewire.org -p 2220 'cat /home/bandit18/readme'
+
+pass: 

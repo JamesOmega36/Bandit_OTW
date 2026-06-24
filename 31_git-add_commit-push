@@ -1,0 +1,8 @@
+pass-1: 
+
+echo 'May I come in?' > key.txt; git add -f key.txt; git commit -m 'please work'; git push
+
+pass: 
+
+Nothing special here, just follow normal procedure to push to remote git repo.
+There was the .gitignore '*.txt', but we just git add -f ().txt to bypass.

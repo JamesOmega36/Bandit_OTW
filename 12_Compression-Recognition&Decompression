@@ -1,0 +1,44 @@
+pass-1: 
+
+Create temp dir for file manipulation:
+dir=$(mktemp -d); cd $dir; cp ~/data.txt ./
+
+file data.txt, then perform decompression per detected compression type:
+file data.txt | if grep -q ASCII; then if grep -q "00000000:" data.txt ; then xxd -r data.txt tmp; mv tmp data.txt; else cat data.txt; exit; fi; fi
+file data.txt | if grep -q gzip; then mv data.txt data.gz; gzip -d data.gz; mv data data.txt; fi	
+file data.txt | if grep -q bzip2; then mv data.txt data.bz2; bzip2 -d data.bz2; mv data data.txt; fi
+file data.txt | if grep -q tar; then mv data.txt data.tar; tar --transform 's|.*|data.txt|' -xf data.tar; rm data.tar; fi
+
+pass: 
+
+As a one-liner script:
+dir=$(mktemp -d); cd $dir; cp ~/data.txt ./; while :; do if file data.txt | grep -q ASCII && ! grep -q "00000000:" data.txt; then cat data.txt | awk '{print $NF}'; break; elif file data.txt | grep -q ASCII; then xxd -r data.txt tmp && mv tmp data.txt; elif file data.txt | grep -q gzip; then mv data.txt data.gz && gzip -d data.gz && mv data data.txt; elif file data.txt | grep -q bzip2; then mv data.txt data.bz2 && bzip2 -d data.bz2 && mv data data.txt; elif file data.txt | grep -q tar; then mv data.txt data.tar && tar --transform 's|.*|data.txt|' -xf data.tar && rm data.tar; fi; done
+
+	Expanded:
+dir=$(mktemp -d); cd $dir; cp ~/data.txt ./
+
+while :; do
+    if file data.txt | grep -q "ASCII" && ! grep -q "00000000:" data.txt; then
+        awk '{print $NF}' data.txt
+        break
+
+    elif file data.txt | grep -q "ASCII"; then
+        xxd -r data.txt tmp
+        mv tmp data.txt
+
+    elif file data.txt | grep -q "gzip"; then
+        mv data.txt data.gz
+        gzip -d data.gz
+        mv data data.txt
+
+    elif file data.txt | grep -q "bzip2"; then
+        mv data.txt data.bz2
+        bzip2 -d data.bz2
+        mv data data.txt
+
+    elif file data.txt | grep -q "tar"; then
+        mv data.txt data.tar
+        tar --transform 's|.*|data.txt|' -xf data.tar
+        rm data.tar
+    fi
+done

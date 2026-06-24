@@ -1,0 +1,6 @@
+pass-1: 
+
+grep -a "===" data.txt | awk -F '=' '{print $NF = substr($NF, 2)}' | tail -n 1
+
+pass: 
+note: [$NF = substr($NF, 2)] cuts the first character off of the text, which in this case was a space I wanted to get rid of

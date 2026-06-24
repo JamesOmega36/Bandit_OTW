@@ -1,0 +1,6 @@
+pass-1: 
+
+echo "<pass-1>" | nc localhost 30000
+
+pass: 
+

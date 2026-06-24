@@ -1,0 +1,15 @@
+pass-1: 
+
+see explanation
+
+pass: 
+
+scp -P 2220 bandit25@bandit.labs.overthewire.org:/home/bandit25/bandit26.sshkey ./
+chmod 600 ./bandit26.sshkey
+ssh -i ./bandit26.sshkey -p 2220 bandit26@bandit.labs.overthewire.org
+
+from here, the solution is absolute jank.
+bandi26 is running /usr/bin/showtext, and usually just serves some text and immediately exits. We can't add commands to execute after the ssh connect command. Instead, we set our terminal to be too small so we get '--More--(XX%)'. We are allowed to press 'q' here, but can also press 'v' to open a text editor.
+That text editor is vim, which is a gigachad text editor and can change its own shell to be /bin/bash.
+do :set shell=/bin/bash, then :sh to open a shell, then simply cat the password.
+

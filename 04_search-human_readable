@@ -1,0 +1,8 @@
+pass-1: 
+
+cat $(file ./inhere/* | grep text | awk -F ':' '{print $1}')
+
+pass: 
+
+	horrible first solution:
+for i in {0..9}; do echo -e "\nFile$i:" ; cat inhere/-file0$i ; echo "" ; done

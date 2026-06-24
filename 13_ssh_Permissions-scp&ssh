@@ -1,0 +1,8 @@
+pass-1: 
+
+scp -P 2220 bandit13@bandit.labs.overthewire.org:/home/bandit13/sshkey.private ./
+chmod 600 ./sshkey.private
+ssh -i ./sshkey.private -p 2220 bandit14@bandit.labs.overthewire.org
+cat /etc/bandit_pass/bandit14
+
+pass: 

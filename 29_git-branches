@@ -1,0 +1,13 @@
+pass-1: 
+
+git clone ssh://bandit29-git@bandit.labs.overthewire.org:2220/home/bandit29-git/repo
+git log --all --graph
+git checkout e50e6cc6be6bc718f834b1584971b1039e4e87db
+
+pass: 
+
+Again, we have a repo. This time cat README.md shows:
+password: <no passwords in production!>
+
+It can be assumed then that the previous method won't work. I have some experience with git, so I assume we are looking for non-production branches
+git log --all --graph reveals a commit with comment 'add data needed for development' we can checkout it by branch id to load its info, then we cat README.md for the password.

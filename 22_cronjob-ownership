@@ -1,0 +1,20 @@
+pass-1: 
+
+cat /tmp/$(echo I am user bandit23 | md5sum | cut -d ' ' -f 1)
+
+pass: 
+
+as before, ll /etc/cron.d, see cronjob_bandit23, cat /etc/cron.d/cronjob_bandit23, we see a script is being run at /usr/bin/cronjob_bandit23.sh, so we cat /usr/bin/cronjob_bandit23.sh
+
+we see the script runs:
+myname=$(whoami)
+mytarget=$(echo I am user $myname | md5sum | cut -d ' ' -f 1)
+
+echo "Copying passwordfile /etc/bandit_pass/$myname to /tmp/$mytarget"
+
+cat /etc/bandit_pass/$myname > /tmp/$mytarget
+
+analysis: /bandit_pass/bandit_23 is located at /tmp/$(echo I am user $myname | md5sum | cut -d ' ' -f 1)
+$myname = bandit23, as cat /usr/bin/cronjob_bandit23.sh shows bandit23 is the owner of the job
+
+result: cat /tmp/$(echo I am user bandit23 | md5sum | cut -d ' ' -f 1) for pass

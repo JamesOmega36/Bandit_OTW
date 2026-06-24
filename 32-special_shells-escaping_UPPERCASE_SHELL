@@ -1,0 +1,9 @@
+pass-1: 
+
+cat /etc/bandit_pass/bandit33 (solution is jank, see below)
+
+pass: 
+
+OOOOOOO! another challenge shell. it calls itself the "uppercase shell" and it seems any command that is not all uppercase letters causes immediate termination! Thats awesome!
+
+the solution is a very niche thing. All shells in POSIX can reference themselves with $0, so you can escape UPPERCASE HELL just by typing '$0', which executes '<current shell> <default shell>', as $0 expands to the default shell. Afterwards, use the vi shell trick or any other shell trick to go from a random shell to user bandit33 #/bin/bash!, then cat the passwd/
